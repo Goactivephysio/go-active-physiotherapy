@@ -190,15 +190,15 @@ export const seedConditions: Omit<ConditionDoc, "_id">[] = conditionNames.map((n
 
 export const seedPractitioners: Omit<PractitionerDoc, "_id">[] = [
   { slug: "zarna-patel", name: "Zarna Patel", designation: "Registered Physiotherapist", credentials: "PT", specialty: "Evidence-based, patient-centred physiotherapy",
-    photo: `${WP}/2026/03/Registred-Physiotherapist.jpeg`, short: "Internationally trained physiotherapist with over three years of clinical experience in Canada.",
+    photo: "/images/team/zarna-patel.webp", short: "Internationally trained physiotherapist with over three years of clinical experience in Canada.",
     bio: "Zarna is an internationally trained Registered Physiotherapist with more than three years of clinical experience in Canada. The approach is evidence-based and patient-centred, combining clear education with individualized treatment so patients understand their condition and feel confident in their recovery.",
     services: ["physiotherapy"], bookingUrl: "", published: true, order: 0 },
   { slug: "bhumika-savaliya", name: "Bhumika Savaliya", designation: "Resident Physiotherapist", credentials: "", specialty: "Physiotherapy",
-    photo: `${WP}/2026/01/Bhumi-Savaliya.png`, short: "Resident Physiotherapist with a passion for healthcare, learning, and helping people improve their quality of life.",
+    photo: "/images/team/bhumika-savaliya.webp", short: "Resident Physiotherapist with a passion for healthcare, learning, and helping people improve their quality of life.",
     bio: "Bhumika is a Resident Physiotherapist with a passion for healthcare, learning, and helping people improve their quality of life. Bhumika works with patients to understand their goals and build practical plans that help them move and feel better.",
     services: ["physiotherapy"], bookingUrl: "", published: true, order: 1 },
   { slug: "luis-soto", name: "Luis Soto", designation: "Acupuncturist", credentials: "", specialty: "Acupuncture & traditional Chinese medicine",
-    photo: "", short: "Acupuncture rooted in traditional Chinese medicine for pain, stress, sleep and overall well-being.",
+    photo: "/images/team/luis-soto.webp", short: "Acupuncture rooted in traditional Chinese medicine for pain, stress, sleep and overall well-being.",
     bio: "Luis provides acupuncture grounded in traditional Chinese medicine. Luis works with patients on concerns including pain, stress, digestive health, women's health, sleep and emotional well-being, often alongside their physiotherapy care.",
     services: ["acupuncture"], bookingUrl: "", published: true, order: 2 },
 ];

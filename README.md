@@ -43,7 +43,7 @@ When `MONGODB_URI` is set, each empty collection is filled from that content the
 
 ## Content to confirm with the clinic before launch
 
-- **Practitioners**: the old team page lists "Patel Zarna"; this site shows "Zarna Patel", so confirm the name order. Luis Soto's photo was left out because the old file (`Acupuncture.jpg`) looked generic. Clinicians named in reviews (Priyanka Narula, Ananya/Anaya, Jay, Ashish) are not on the team page.
+- **Practitioners**: the old team page lists "Patel Zarna"; this site shows "Zarna Patel", so confirm the name order. Clinicians named in reviews (Priyanka Narula, Ananya/Anaya, Jay, Ashish) are not on the team page.
 - **Chiropractic and massage**: the service pages mention chiropractors and an RMT, but none are listed on the team page.
 - **Psychotherapy**: not added. It was requested at onboarding but no credentials are confirmed. Social Worker Counselling is included.
 - **Blog posts**: only the titles and excerpts were migrated. Paste the full articles in Admin → Blogs.
