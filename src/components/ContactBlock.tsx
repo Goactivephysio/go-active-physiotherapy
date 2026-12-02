@@ -12,14 +12,14 @@ export function ContactBlock({ s, services }: { s: Settings; services: string[] 
     ...(s.whatsapp ? [{ icon: MessageCircle, label: "WhatsApp", value: s.whatsapp, href: `https://wa.me/${s.whatsapp.replace(/\D/g, "")}`, ext: true }] : []),
   ];
   return (
-    <div className="grid gap-8 lg:grid-cols-[1fr_1.15fr]">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] [&>*]:min-w-0">
       <Reveal dir="left" className="flex flex-col gap-6">
         <div className="card p-7">
           <ul className="space-y-5">
             {items.map(({ icon: I, label, value, href, ext }) => (
               <li key={label} className="flex gap-4">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-mint text-brand"><I className="h-5 w-5" aria-hidden /></span>
-                <span><span className="block text-xs font-bold uppercase tracking-wider text-slate-500">{label}</span>
+                <span className="min-w-0 [overflow-wrap:anywhere]"><span className="block text-xs font-bold uppercase tracking-wider text-slate-500">{label}</span>
                   {href ? <a href={href} {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="font-semibold text-navy hover:text-brand">{value}</a> : <span className="font-semibold text-navy">{value}</span>}</span>
               </li>
             ))}

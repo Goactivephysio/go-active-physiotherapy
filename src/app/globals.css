@@ -15,8 +15,8 @@
   --shadow-lift: 0 24px 60px -20px rgb(9 43 80 / 0.28);
 }
 
-html { scroll-behavior: smooth; }
-body { color: var(--color-body); background: #fff; -webkit-font-smoothing: antialiased; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body { overflow-x: clip; max-width: 100vw; color: var(--color-body); background: #fff; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, h4 { font-family: var(--font-display); color: var(--color-navy); letter-spacing: -0.02em; }
 
 @utility container-x { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
