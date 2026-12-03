@@ -89,9 +89,9 @@ export function Header({ services, conditions, info, logoUrl }: Props) {
         </div>
 
         {/* Mega menu */}
-        <AnimatePresence>
+        <AnimatePresence mode="wait" initial={false}>
           {mega && (
-            <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.2 }}
+            <motion.div key={mega} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: 0.06 } }} transition={{ duration: 0.16 }}
               className="absolute inset-x-0 top-full hidden border-t border-slate-100 bg-white shadow-lift lg:block">
               <div className="container-x grid grid-cols-[1fr_280px] gap-8 py-8">
                 <ul className="grid grid-cols-3 gap-1">

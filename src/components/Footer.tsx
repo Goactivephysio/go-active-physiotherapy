@@ -44,7 +44,7 @@ export function Footer({ s, services }: { s: Settings; services: Pick<ServiceDoc
       <div className="relative border-t border-white/10">
         <div className="container-x flex flex-col items-center justify-between gap-3 py-6 pb-24 text-xs sm:flex-row lg:pb-6">
           <p>© {new Date().getFullYear()} {s.siteName}. All rights reserved.</p>
-          <div className="flex gap-5"><Link href="/privacy-policy" className="hover:text-white">Privacy Policy</Link><Link href="/sitemap.xml" className="hover:text-white">Sitemap</Link></div>
+          <div className="flex gap-5"><Link href="/privacy-policy" className="hover:text-white">Privacy Policy</Link></div>
         </div>
       </div>
     </footer>

@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import type { Settings } from "./types";
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://goactivephysiotherapy.com").replace(/\/$/, "");
+const PROD_URL = "https://goactivephysiotherapy.com";
+const envUrl = (process.env.NEXT_PUBLIC_SITE_URL || "").trim();
+const isLocal = /localhost|127\.0\.0\.1|0\.0\.0\.0/i.test(envUrl);
+/** Public canonical URL. A localhost value is ignored in production so the sitemap and canonicals never leak it. */
+export const SITE_URL = (envUrl && !(isLocal && process.env.NODE_ENV === "production") ? envUrl : PROD_URL).replace(/\/$/, "");
 
 export function pageMeta(o: { title: string; description: string; path: string; image?: string }): Metadata {
   return {

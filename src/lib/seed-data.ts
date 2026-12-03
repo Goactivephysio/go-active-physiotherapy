@@ -26,7 +26,7 @@ export const seedSettings: Settings = {
     { day: "Saturday", open: "10:00 am", close: "4:00 pm" },
     { day: "Sunday", open: "", close: "", closed: true },
   ],
-  hoursSummary: "Monâ€“Fri 10amâ€“7pm Â· Sat 10amâ€“4pm",
+  hoursSummary: "Mon–Fri 10am–7pm · Sat 10am–4pm",
   social: {
     facebook: "https://www.facebook.com/goactivephysiotherapyclinic",
     instagram: "https://www.instagram.com/goactive_physiotherapy/",
@@ -69,7 +69,7 @@ const svc = (o: Partial<S> & Pick<S, "slug" | "title" | "icon" | "short">, i: nu
 export const seedServices: S[] = [
   { slug: "physiotherapy", title: "Physiotherapy", icon: "Activity", short: "Restore movement, reduce pain and rebuild strength with hands-on care and guided exercise.",
     image: "/images/services/physiotherapy.webp",
-    overview: "Our physiotherapists assess how you move, find the source of your pain and build a plan around your goals â€” whether that's returning to sport, getting back to work or simply moving through your day more comfortably.",
+    overview: "Our physiotherapists assess how you move, find the source of your pain and build a plan around your goals — whether that's returning to sport, getting back to work or simply moving through your day more comfortably.",
     involves: ["Detailed assessment of movement, strength and posture", "Manual therapy and joint mobilization", "Individualized therapeutic exercise and home programs", "Electrotherapy and therapeutic ultrasound", "Intramuscular stimulation (IMS)", "Shockwave therapy for persistent tendon problems"],
     benefits: ["Reduced pain and stiffness", "Improved mobility and function", "Support returning to daily activities, work or sport", "Education to help manage and prevent flare-ups"],
     expect: ["An unhurried first assessment and discussion of your goals", "A clear explanation of findings", "A personalized treatment plan reviewed as you progress"],
@@ -82,7 +82,7 @@ export const seedServices: S[] = [
     benefits: ["Relief from back and neck discomfort", "Improved joint mobility", "Better posture awareness"],
     expect: ["History and physical assessment", "Discussion of a care plan before any adjustment", "Home advice between visits"],
     conditions: ["back-pain", "neck-pain", "sciatica", "headache-migraine", "sports-injuries", "postural-disorders-scoliosis"],
-    faqs: [{ q: "Do I need a referral to see a chiropractor?", a: "No referral needed â€” you can book directly." }] },
+    faqs: [{ q: "Do I need a referral to see a chiropractor?", a: "No referral needed — you can book directly." }] },
   { slug: "massage-therapy", title: "Massage Therapy", icon: "Hand", short: "Therapeutic massage to relieve muscle tension, improve circulation and support recovery.",
     image: "/images/services/massage-therapy.webp",
     overview: "Registered massage therapy uses hands-on techniques tailored to your body and goals, from easing everyday tension to supporting injury recovery.",
@@ -101,7 +101,7 @@ export const seedServices: S[] = [
     faqs: [] },
   { slug: "pelvic-floor-physiotherapy", title: "Pelvic Floor Physiotherapy", icon: "HeartPulse", short: "Assessment and treatment of pelvic floor concerns for women, men and children.",
     image: "/images/services/pelvic-floor-physiotherapy.webp",
-    overview: "Pelvic floor physiotherapy assesses and treats the muscles that support the bladder, bowel and pelvic organs â€” including during pregnancy and postpartum, after prostate surgery, and for children.",
+    overview: "Pelvic floor physiotherapy assesses and treats the muscles that support the bladder, bowel and pelvic organs — including during pregnancy and postpartum, after prostate surgery, and for children.",
     involves: ["Private, consent-based assessment", "Pelvic floor muscle training", "Breathing, posture and core retraining", "Education and lifestyle strategies"],
     benefits: ["Better understanding of your pelvic health", "Improved muscle control and confidence", "Support through pregnancy and postpartum"],
     expect: ["A confidential conversation first", "Every step explained, with your consent", "A plan that fits your daily life"],
@@ -128,7 +128,7 @@ export const seedServices: S[] = [
     benefits: ["Coordinated care in one place", "Balance and strength work to reduce re-injury risk"],
     expect: ["Assessment of pain, mobility and balance", "A progressive plan"],
     conditions: ["fractures", "sprains-strains-ligament", "back-pain", "contusions"], faqs: [] },
-  { slug: "social-worker-counselling", title: "Social Worker Counselling", icon: "MessagesSquare", short: "Counselling for individuals, couples, families and youth â€” in person or virtual.",
+  { slug: "social-worker-counselling", title: "Social Worker Counselling", icon: "MessagesSquare", short: "Counselling for individuals, couples, families and youth — in person or virtual.",
     image: "/images/services/social-worker-counselling.webp",
     overview: "Counselling with registered social workers (Ontario College of Social Workers and Social Service Workers) for individuals, couples, families, youth and trauma survivors.",
     involves: ["Cognitive behavioural therapy (CBT)", "Solution-focused therapy", "Emotion-focused therapy", "Narrative therapy"],
@@ -206,33 +206,33 @@ export const seedPractitioners: Omit<PractitionerDoc, "_id">[] = [
 const blogRaw: [string, string, string, string, string, string][] = [
   ["protein-vs-carbohydrates-in-physiotherapy-what-your-body-needs-to-heal-and-perform", "Protein vs. Carbohydrates in Physiotherapy: What Your Body Needs to Heal and Perform", "2026-03-25", "Nutrition", "", "How the right balance of protein and carbohydrates supports tissue repair, energy and progress during rehabilitation."],
   ["the-shocking-truth-about-school-backpack-injuries-in-children-real-stats-5-safety-tips", "The Shocking Truth About School Backpack Injuries in Children: 5 Safety Tips", "2026-03-01", "Kids' Health", `${WP}/2026/03/School-Bag-safety.png`, "Heavy or poorly worn backpacks can strain growing backs. Five practical tips to help kids carry safely."],
-  ["custom-arthritis-causes-prevention-physiotherapy-treatment", "Arthritis: Why Your Hands Hurt â€” and What You Can Actually Do About It", "2026-02-26", "Arthritis", `${WP}/2026/02/Arthritis.png`, "Understanding hand arthritis and the practical steps that can help you keep using your hands comfortably."],
+  ["custom-arthritis-causes-prevention-physiotherapy-treatment", "Arthritis: Why Your Hands Hurt — and What You Can Actually Do About It", "2026-02-26", "Arthritis", `${WP}/2026/02/Arthritis.png`, "Understanding hand arthritis and the practical steps that can help you keep using your hands comfortably."],
   ["joint-stiffness-4-proven-reasons", "Joint Stiffness in Mississauga: 4 Reasons Cold Weather Makes It Worse", "2026-01-26", "Seasonal Care", `${WP}/2026/01/Joint-pain.png`, "Why joints often feel stiffer in winter, and how physiotherapy can help you stay mobile through the cold months."],
   ["physiotherapy-types", "Which Physiotherapy Do You Need? The 3 Most Effective Types Explained", "2026-01-20", "Physiotherapy", `${WP}/2026/01/Types-Of-Physiotherapy.png`, "A simple guide to common types of physiotherapy and how to know which one fits your needs."],
-  ["living-well-arthritis-guide", "Is It Just Age or Arthritis? 5 Signs to Watch For", "2026-01-17", "Arthritis", `${WP}/2026/01/Arthritis.jpg`, "Five signs that joint aches may be more than everyday wear and tear â€” and when to get assessed."],
+  ["living-well-arthritis-guide", "Is It Just Age or Arthritis? 5 Signs to Watch For", "2026-01-17", "Arthritis", `${WP}/2026/01/Arthritis.jpg`, "Five signs that joint aches may be more than everyday wear and tear — and when to get assessed."],
   ["winter-care-tips-for-safe-snow-shovelling-physiotherapy-advice", "How to Shovel Snow Without Back Pain: 4 Physiotherapy Tips for Winter", "2025-11-15", "Seasonal Care", `${WP}/2025/11/Person-shoveling-snow-outdoors-winter-scaled-1-678x381-1.jpeg`, "Warm muscles = fewer injuries! Four physiotherapy tips for safer snow shovelling."],
   ["3-ways-physiotherapy-supports-chronic-arthritis-management", "3 Ways Physiotherapy Supports Chronic Arthritis Management", "2025-10-17", "Arthritis", `${WP}/2025/10/Chronic-Arthritis.webp`, "Chronic arthritis affects millions of Canadians, making daily activities like walking, bending, or lifting challenging."],
   ["8-ways-massage-therapy-in-mississauga-assists-people-with-poor-posture-issues", "8 Ways Massage Therapy Assists People with Poor Posture Issues", "2025-09-08", "Massage Therapy", `${WP}/2025/09/massage-therapy-in-mississauga-poor-posture.webp`, "Desk work and phone use strain the neck, shoulders and low back. Here's how massage therapy can help."],
-  ["5-lifestyle-changes-chiropractors-in-mississauga-suggest-for-recovery", "5 Lifestyle Changes Chiropractors Suggest for Recovery", "2025-09-05", "Chiropractic", `${WP}/2025/09/chiropractic-mississauga-lifestyle-recovery.webp`, "Recovery involves more than occasional treatments â€” five everyday habits that support your progress."],
+  ["5-lifestyle-changes-chiropractors-in-mississauga-suggest-for-recovery", "5 Lifestyle Changes Chiropractors Suggest for Recovery", "2025-09-05", "Chiropractic", `${WP}/2025/09/chiropractic-mississauga-lifestyle-recovery.webp`, "Recovery involves more than occasional treatments — five everyday habits that support your progress."],
   ["5-stretching-routines-commonly-used-in-physiotherapy-in-mississauga", "5 Stretching Routines Commonly Used in Physiotherapy", "2025-08-05", "Exercise", `${WP}/2025/08/Stretching-Routines.jpg`, "Stretching is a key part of movement retraining. Five routines physiotherapists commonly use."],
   ["6-common-misunderstandings-about-ohip-and-physiotherapy-in-mississauga", "6 Common Misunderstandings About OHIP and Physiotherapy", "2025-07-02", "Insurance", `${WP}/2025/07/OHIP-coverage-for-physiotherapy.jpg`, "Clearing up confusion about what OHIP does and doesn't cover for physiotherapy in Ontario."],
 ];
 
 export const seedBlogs: Omit<BlogDoc, "_id">[] = blogRaw.map(([slug, title, date, category, image, excerpt], i) => ({
   slug, title, category, image, excerpt, publishedAt: date, author: "Go Active Physiotherapy",
-  content: `<p>${excerpt}</p><p><em>Full article migrated from the previous website â€” edit in the admin portal to complete the content.</em></p>`,
+  content: `<p>${excerpt}</p><p><em>Full article migrated from the previous website — edit in the admin portal to complete the content.</em></p>`,
   published: true, featured: i < 4, metaTitle: "", metaDescription: "",
 }));
 
 export const seedFaqs: Omit<FAQDoc, "_id">[] = [
-  { q: "Do I need a referral for physiotherapy?", a: "No â€” you can book directly without a doctor's referral. Some extended health insurance plans require a referral for reimbursement, so please check with your provider.", category: "General", published: true, order: 0 },
+  { q: "Do I need a referral for physiotherapy?", a: "No — you can book directly without a doctor's referral. Some extended health insurance plans require a referral for reimbursement, so please check with your provider.", category: "General", published: true, order: 0 },
   { q: "How do I book an appointment?", a: "Book online any time through our secure Jane App booking page, or call us at (289) 633-1222 during clinic hours.", category: "Booking", published: true, order: 1 },
   { q: "Do you offer direct billing to insurance?", a: "Yes. We direct bill many extended health insurers, including Sun Life, Manulife, Beneva and TELUS AdjudiCare. Contact us to confirm your specific plan.", category: "Insurance", published: true, order: 2 },
   { q: "Do you treat workplace (WSIB) injuries?", a: "Yes. We provide WSIB rehabilitation. A doctor's referral isn't required, but your employer must report the injury to WSIB first.", category: "General", published: true, order: 3 },
   { q: "Do you treat motor vehicle accident injuries?", a: "Yes. Our MVA rehabilitation program coordinates physiotherapy, massage therapy, chiropractic care and supports such as braces and orthotics.", category: "General", published: true, order: 4 },
-  { q: "What conditions do you treat?", a: "We treat a wide range of musculoskeletal and movement-related conditions â€” from back and neck pain, sports injuries and arthritis to post-surgical rehabilitation and pelvic floor concerns. See our Conditions page for the full list.", category: "General", published: true, order: 5 },
-  { q: "What are your hours?", a: "Monday to Friday 10:00 am â€“ 7:00 pm, and Saturday 10:00 am â€“ 4:00 pm. We're closed on Sundays.", category: "Booking", published: true, order: 6 },
-  // Pending client confirmation â€” hidden until published in admin.
+  { q: "What conditions do you treat?", a: "We treat a wide range of musculoskeletal and movement-related conditions — from back and neck pain, sports injuries and arthritis to post-surgical rehabilitation and pelvic floor concerns. See our Conditions page for the full list.", category: "General", published: true, order: 5 },
+  { q: "What are your hours?", a: "Monday to Friday 10:00 am – 7:00 pm, and Saturday 10:00 am – 4:00 pm. We're closed on Sundays.", category: "Booking", published: true, order: 6 },
+  // Pending client confirmation — hidden until published in admin.
   { q: "What should I bring to my first appointment?", a: "[Client to confirm] e.g. insurance details, photo ID, comfortable clothing, and any relevant reports.", category: "Booking", published: false, order: 7 },
   { q: "How long does a physiotherapy session take?", a: "[Client to confirm session lengths for initial assessments and follow-ups.]", category: "Booking", published: false, order: 8 },
 ];
@@ -242,6 +242,6 @@ export const seedTestimonials: Omit<TestimonialDoc, "_id">[] = [
   { name: "shaikh S.", text: "Absolutely outstanding physiotherapist!", rating: 5, source: "Google", date: "2025-10-18", published: true, order: 0 },
   { name: "ElHosseiny E.", text: "Place is amazing and stuff are so kind and professional", rating: 5, source: "Google", date: "2025-08-29", published: true, order: 1 },
   { name: "Rasha A.", text: "Very professional therapists! Highly recommend", rating: 5, source: "Google", date: "2025-07-17", published: true, order: 2 },
-  { name: "Uzma S.", text: "It was absolutely perfact. Very good service relaxed and calm.", rating: 5, source: "Google", date: "2025-10-18", published: true, order: 3 },
+  { name: "Uzma S.", text: "It was absolutely perfect. Very good service relaxed and calm.", rating: 5, source: "Google", date: "2025-10-18", published: true, order: 3 },
   { name: "Sonal R.", text: "Very good experience with Dr and staff.", rating: 5, source: "Google", date: "2025-07-19", published: true, order: 4 },
 ];

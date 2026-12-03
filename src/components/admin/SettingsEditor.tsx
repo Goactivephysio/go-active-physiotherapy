@@ -43,7 +43,7 @@ export function SettingsEditor() {
     try {
       const res = await fetch("/api/admin/settings", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(s) });
       if (!res.ok) throw new Error((await res.json()).error || "Save failed");
-      toast.success("Settings saved â€” website updated");
+      toast.success("Settings saved — website updated");
     } catch (e) { toast.error((e as Error).message); } finally { setSaving(false); }
   }
 

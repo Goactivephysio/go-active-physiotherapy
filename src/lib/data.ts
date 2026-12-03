@@ -26,6 +26,18 @@ async function ensureSeed(key: ResourceKey) {
 
 const plain = <T,>(v: unknown): T => JSON.parse(JSON.stringify(v));
 
+/** Keep the first document per natural key, so duplicate rows in the DB never show twice on the site. */
+function unique<T>(docs: T[]): T[] {
+  const seen = new Set<string>();
+  return docs.filter((d) => {
+    const r = d as Record<string, unknown>;
+    const k = String(r.slug ?? r.key ?? r.q ?? (r.name && r.text ? `${r.name}|${r.text}` : r._id));
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+}
+
 async function list<T>(key: ResourceKey, filter: Record<string, unknown> = {}): Promise<T[]> {
   const r = resources[key];
   const fallback = () => (r.seed as Record<string, unknown>[]).filter((d) => d.published !== false) as T[];
@@ -34,7 +46,7 @@ async function list<T>(key: ResourceKey, filter: Record<string, unknown> = {}): 
     await connectDB();
     await ensureSeed(key);
     const docs = await r.model.find({ published: true, ...filter }).select("-__v").sort(r.sort).lean();
-    return plain<T[]>(docs);
+    return unique(plain<T[]>(docs));
   } catch (e) {
     console.error(`[data] ${key} failed, using seed`, (e as Error).message);
     return fallback();
