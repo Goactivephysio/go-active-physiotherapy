@@ -37,7 +37,7 @@ export default async function PractitionerPage({ params }: P) {
           <Reveal dir="right">
             <p className="font-semibold text-brand">{p.designation}{p.credentials ? ` · ${p.credentials}` : ""}</p>
             {p.specialty && <p className="mt-1 text-sm">Focus: {p.specialty}</p>}
-            <div className="prose-ga mt-6"><p>{p.bio}</p></div>
+            <div className="prose-ga mt-6">{(p.bio || "").split(/\n\n+/).map((t, i) => <p key={i}>{t}</p>)}</div>
             {svc.length > 0 && (
               <>
                 <h2 className="mt-8 text-xl font-bold">Services</h2>

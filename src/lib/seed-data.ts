@@ -189,18 +189,18 @@ export const seedConditions: Omit<ConditionDoc, "_id">[] = conditionNames.map((n
 });
 
 export const seedPractitioners: Omit<PractitionerDoc, "_id">[] = [
-  { slug: "zarna-patel", name: "Zarna Patel", designation: "Registered Physiotherapist", credentials: "PT", specialty: "Evidence-based, patient-centred physiotherapy",
-    photo: "/images/team/zarna-patel.webp", short: "Internationally trained physiotherapist with over three years of clinical experience in Canada.",
-    bio: "Zarna is an internationally trained Registered Physiotherapist with more than three years of clinical experience in Canada. The approach is evidence-based and patient-centred, combining clear education with individualized treatment so patients understand their condition and feel confident in their recovery.",
+  { slug: "chandulal-kyada", name: "Chandulal Kyada", designation: "Registered Physiotherapist", credentials: "PT", specialty: "Musculoskeletal & neurological rehabilitation",
+    photo: "", short: "Registered Physiotherapist practising in Ontario since 2018, focused on musculoskeletal and neurological rehabilitation.",
+    bio: "Chandulal Kyada is an experienced Registered Physiotherapist practising in Ontario, Canada. A graduate of Rajiv Gandhi University of Health Sciences, India, he has extensive clinical experience in musculoskeletal rehabilitation, neurological rehabilitation, manual therapy, post-surgical recovery, and therapeutic exercise.\n\nSince 2018, he has been practising in Ontario in various clinical and rehab settings. He is committed to providing individualized, patient-centred physiotherapy care that helps people reduce pain, restore mobility, improve physical function, and achieve a better quality of life.\n\nServices: physiotherapy assessment and treatment, which may include manual therapy and therapeutic exercise; shockwave therapy and laser therapy, when your physiotherapist recommends them.",
     services: ["physiotherapy"], bookingUrl: "", published: true, order: 0 },
-  { slug: "bhumika-savaliya", name: "Bhumika Savaliya", designation: "Resident Physiotherapist", credentials: "", specialty: "Physiotherapy",
-    photo: "/images/team/bhumika-savaliya.webp", short: "Resident Physiotherapist with a passion for healthcare, learning, and helping people improve their quality of life.",
-    bio: "Bhumika is a Resident Physiotherapist with a passion for healthcare, learning, and helping people improve their quality of life. Bhumika works with patients to understand their goals and build practical plans that help them move and feel better.",
-    services: ["physiotherapy"], bookingUrl: "", published: true, order: 1 },
-  { slug: "luis-soto", name: "Luis Soto", designation: "Acupuncturist", credentials: "", specialty: "Acupuncture & traditional Chinese medicine",
-    photo: "/images/team/luis-soto.webp", short: "Acupuncture rooted in traditional Chinese medicine for pain, stress, sleep and overall well-being.",
-    bio: "Luis provides acupuncture grounded in traditional Chinese medicine. Luis works with patients on concerns including pain, stress, digestive health, women's health, sleep and emotional well-being, often alongside their physiotherapy care.",
-    services: ["acupuncture"], bookingUrl: "", published: true, order: 2 },
+  { slug: "mehrdad-sadeghi", name: "Dr. Mehrdad Sadeghi, ND", designation: "Registered Naturopathic Doctor", credentials: "ND", specialty: "Integrative & holistic naturopathic care",
+    photo: "", short: "Canadian-licensed Naturopathic Doctor and CCNM graduate focused on individualized, evidence-informed naturopathic care.",
+    bio: "Dr. Mehrdad Sadeghi is a Canadian-licensed Naturopathic Doctor and graduate of the Canadian College of Naturopathic Medicine (CCNM). He has extensive clinical experience and a strong interest in integrative and holistic healthcare.\n\nHis approach focuses on individualized, evidence-informed naturopathic care, emphasizing disease prevention, health promotion, nutrition, lifestyle optimization, and supporting the body's natural healing processes.\n\nHe provides personalized naturopathic consultations, helping patients improve their overall health and well-being through comprehensive and integrative approaches.",
+    services: [], bookingUrl: "", published: true, order: 1 },
+  { slug: "chintan-patel", name: "Chintan Patel, Hom", designation: "Registered Homeopath", credentials: "BHMS, Hom", specialty: "Classical & holistic homeopathy",
+    photo: "/images/team/chintan-patel.webp", short: "Registered Homeopath in Ontario offering individualized, person-centred classical homeopathy.",
+    bio: "Chintan Patel is a Registered Homeopath in Ontario. He holds a Bachelor of Homeopathic Medicine and Surgery (BHMS) and spent three years as a resident at a multi-specialty hospital before running his own walk-in clinic.\n\nHis approach is classical and holistic homeopathy, with a particular interest in the Sensation Method. Consultations are individualized and person-centred, looking at physical symptoms, emotional experiences, stress patterns and overall health.\n\nAreas of interest include stress, anxiety and mental health concerns, sleep difficulties, children's health and development, skin sensitivities and allergies, digestive health, chronic pain and fatigue, and recurring health patterns such as headaches and migraines.",
+    services: [], bookingUrl: "", published: true, order: 2 },
 ];
 
 const blogRaw: [string, string, string, string, string, string][] = [
