@@ -15,7 +15,7 @@ export function pageMeta(o: { title: string; description: string; path: string; 
   };
 }
 
-export function clinicJsonLd(s: Settings) {
+export function clinicJsonLd(s: Settings, extra: { services?: { slug: string; title: string }[]; team?: { slug: string; name: string; designation?: string }[] } = {}) {
   const dayMap: Record<string, string> = { Monday: "Mo", Tuesday: "Tu", Wednesday: "We", Thursday: "Th", Friday: "Fr", Saturday: "Sa", Sunday: "Su" };
   const to24 = (t: string) => { const m = t.match(/(\d+):(\d+)\s*(am|pm)/i); if (!m) return t; let h = +m[1] % 12; if (m[3].toLowerCase() === "pm") h += 12; return `${String(h).padStart(2, "0")}:${m[2]}`; };
   return {
@@ -26,5 +26,14 @@ export function clinicJsonLd(s: Settings) {
     openingHours: s.hours.filter((h) => !h.closed).map((h) => `${dayMap[h.day]} ${to24(h.open)}-${to24(h.close)}`),
     sameAs: Object.values(s.social).filter(Boolean),
     potentialAction: { "@type": "ReserveAction", target: s.bookingUrl },
+    logo: `${SITE_URL}/images/logo.png`,
+    medicalSpecialty: ["Physiotherapy", "Musculoskeletal"],
+    isAcceptingNewPatients: true,
+    availableService: (extra.services ?? []).map((x) => ({ "@type": "MedicalTherapy", name: x.title, url: `${SITE_URL}/services/${x.slug}` })),
+    employee: (extra.team ?? []).map((p) => ({ "@type": "Person", name: p.name, jobTitle: p.designation, url: `${SITE_URL}/our-team/${p.slug}` })),
   };
+}
+
+export function websiteJsonLd(name: string) {
+  return { "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE_URL}/#website`, name, url: SITE_URL, inLanguage: "en-CA", publisher: { "@id": `${SITE_URL}/#clinic` } };
 }
