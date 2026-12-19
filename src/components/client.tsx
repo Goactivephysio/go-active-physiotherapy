@@ -5,6 +5,7 @@ import { motion, useReducedMotion, useScroll, useSpring, AnimatePresence } from 
 import { ArrowUp, ChevronDown, ChevronLeft, ChevronRight, Pause, Play, Star, Quote, CalendarCheck, Phone, Loader2, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { LogoMark } from "./Logo";
+import { Turnstile, TURNSTILE_SITE_KEY, type TurnstileHandle } from "./Turnstile";
 
 /* ---------- Reveal on scroll ---------- */
 type Dir = "up" | "left" | "right" | "none";
@@ -141,12 +142,15 @@ export function ContactForm({ services }: { services: string[] }) {
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [errors, setErrors] = useState<string | null>(null);
   const started = useRef(0);
+  const captcha = useRef<TurnstileHandle>(null);
+  const [token, setToken] = useState("");
   useEffect(() => { started.current = Date.now(); }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (TURNSTILE_SITE_KEY && !token) { setErrors("Please complete the verification check."); return; }
     const fd = new FormData(e.currentTarget);
-    const body = { ...Object.fromEntries(fd), consent: fd.get("consent") === "on", startedAt: started.current };
+    const body = { ...Object.fromEntries(fd), consent: fd.get("consent") === "on", startedAt: started.current, turnstileToken: token };
     setState("sending"); setErrors(null);
     try {
       const res = await fetch("/api/enquiries", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -154,7 +158,7 @@ export function ContactForm({ services }: { services: string[] }) {
       if (!res.ok) throw new Error(data.error || "Something went wrong");
       setState("done"); toast.success("Thanks! We'll be in touch shortly.");
     } catch (err) {
-      setState("idle"); setErrors((err as Error).message); toast.error((err as Error).message);
+      setState("idle"); setErrors((err as Error).message); toast.error((err as Error).message); captcha.current?.reset();
     }
   }
 
@@ -183,6 +187,7 @@ export function ContactForm({ services }: { services: string[] }) {
         <input type="checkbox" name="consent" required className="mt-1 h-4 w-4 accent-[#258C38]" />
         <span>I agree to be contacted about my enquiry and have read the <a href="/privacy-policy" className="font-semibold text-brand underline">privacy policy</a>. *</span>
       </label>
+      <Turnstile ref={captcha} onToken={setToken} className="sm:col-span-2" />
       {errors && <p className="text-sm font-medium text-red-600 sm:col-span-2" role="alert">{errors}</p>}
       <button type="submit" disabled={state === "sending"} className="btn-primary sm:col-span-2 sm:justify-self-start">
         {state === "sending" ? <><Loader2 className="h-4 w-4 animate-spin" />Sending…</> : "Send Enquiry"}

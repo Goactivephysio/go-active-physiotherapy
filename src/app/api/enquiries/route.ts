@@ -4,6 +4,7 @@ import { connectDB, hasDb } from "@/lib/db";
 import { ContactEnquiry } from "@/lib/models";
 import { sendEnquiryEmail } from "@/lib/mail";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
+import { verifyTurnstile } from "@/lib/turnstile";
 
 export const runtime = "nodejs";
 
@@ -16,6 +17,7 @@ const Body = z.object({
   consent: z.literal(true, { message: "Please accept the privacy notice" }),
   website: z.string().max(0).optional(), // honeypot
   startedAt: z.number().optional(),
+  turnstileToken: z.string().max(2048).optional(),
 });
 
 export async function POST(req: NextRequest) {
@@ -26,6 +28,8 @@ export async function POST(req: NextRequest) {
   const d = parsed.data;
   // Bots: filled honeypot or submitted in under 2 seconds — pretend success.
   if (d.website || (d.startedAt && Date.now() - d.startedAt < 2000)) return NextResponse.json({ ok: true });
+
+  if (!(await verifyTurnstile(d.turnstileToken, ip))) return NextResponse.json({ error: "Verification failed. Please try again." }, { status: 400 });
 
   const record = { name: d.name, email: d.email, phone: d.phone, service: d.service, message: d.message };
   let stored = false, mailed = false;

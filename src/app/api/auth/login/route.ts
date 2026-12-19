@@ -6,15 +6,17 @@ import { AdminUser } from "@/lib/models";
 import { sameOrigin } from "@/lib/auth";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { SESSION_COOKIE, cookieOptions, signSession } from "@/lib/session";
+import { verifyTurnstile } from "@/lib/turnstile";
 
 export const runtime = "nodejs";
-const Body = z.object({ email: z.string().email().max(200), password: z.string().min(1).max(200) });
+const Body = z.object({ email: z.string().email().max(200), password: z.string().min(1).max(200), turnstileToken: z.string().max(2048).optional() });
 
 export async function POST(req: NextRequest) {
   if (!sameOrigin(req)) return NextResponse.json({ error: "Invalid origin" }, { status: 403 });
   if (!rateLimit(`login:${clientIp(req)}`, 8, 15 * 60_000)) return NextResponse.json({ error: "Too many attempts. Try again in 15 minutes." }, { status: 429 });
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Invalid email or password" }, { status: 400 });
+  if (!(await verifyTurnstile(parsed.data.turnstileToken, clientIp(req)))) return NextResponse.json({ error: "Verification failed. Please try again." }, { status: 400 });
   const email = parsed.data.email.toLowerCase();
   try {
     await connectDB();
